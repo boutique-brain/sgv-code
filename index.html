@@ -109,7 +109,7 @@
 <script>
 (function(){
   var CFG=window.BAU_CONFIG||{};
-  var MANUTENCAO=true;  // true = loja em manutencao (so o aviso) | false = vitrine normal
+  var MANUTENCAO=false;  // true = loja em manutencao (so o aviso) | false = vitrine normal
   var URL_=String(CFG.SUPABASE_URL||'').replace(/\/$/,''),KEY=CFG.SUPABASE_ANON_KEY||'',BUCKET=CFG.BUCKET||'fotos';
   var CATS=[{k:'moda',n:'Moda',e:'👗'},{k:'uniforme',n:'Uniforme',e:'🎽'},{k:'sapatos',n:'Sapatos',e:'👟'},{k:'acessorios',n:'Acessórios',e:'👜'},{k:'brinquedo',n:'Brinquedos',e:'🧸'},{k:'livros',n:'Livros',e:'📚'},{k:'objetos',n:'Objetos & casa',e:'🏠'},{k:'beleza',n:'Beleza',e:'💄'},{k:'achadinhos',n:'Achadinhos',e:'✨'}];
   var SUBS=[{k:'fem',n:'Feminino',e:'👗'},{k:'masc',n:'Masculino',e:'👔'},{k:'inf',n:'Infantil',e:'🧒'}];
