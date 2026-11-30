@@ -282,13 +282,13 @@ function makeThumb(dataUrl,maxW){return new Promise(res=>{try{const img=new Imag
 /* ---- regras por categoria ---- */
 function campos(cat){
   if(cat==="livros") return ["foto1","titulo","tam","sinopse","preco","ref"];
-  if(cat==="moda") return ["foto1","foto2","titulo","desc","sub","tam","veste","cor","preco","ref","link","loja"];
-  if(cat==="uniforme") return ["foto1","foto2","titulo","desc","tam","veste","cor","preco","ref","link","loja"];
-  if(cat==="brinquedo") return ["foto1","foto2","titulo","desc","tam","veste","preco","ref","link","loja"];
-  if(cat==="sapatos") return ["foto1","foto2","titulo","desc","tam","cor","preco","ref","link","loja"];
-  if(cat==="beleza") return ["foto1","foto2","titulo","desc","preco","ref","link","loja"];
+  if(cat==="moda") return ["foto1","foto2","titulo","desc","sub","tam","veste","cor","preco","ref","link","loja","entrega"];
+  if(cat==="uniforme") return ["foto1","foto2","titulo","desc","tam","veste","cor","preco","ref","link","loja","entrega"];
+  if(cat==="brinquedo") return ["foto1","foto2","titulo","desc","tam","veste","preco","ref","link","loja","entrega"];
+  if(cat==="sapatos") return ["foto1","foto2","titulo","desc","tam","cor","preco","ref","link","loja","entrega"];
+  if(cat==="beleza") return ["foto1","foto2","titulo","desc","preco","ref","link","loja","entrega"];
   if(cat==="achadinhos") return ["foto1","titulo","desc","link","loja","entrega","preco","ref"];
-  return ["foto1","foto2","titulo","desc","tam","cor","preco","ref","link","loja"];
+  return ["foto1","foto2","titulo","desc","tam","cor","preco","ref","link","loja","entrega"];
 }
 function tamLabel(cat){return cat==="livros"?"Autor":cat==="sapatos"?"Número":"Tamanho";}
 function tamPh(cat){return cat==="livros"?"Ex.: Augusto Cury":cat==="sapatos"?"Ex.: 34":"Ex.: 06";}
