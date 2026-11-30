@@ -605,6 +605,7 @@ function abrirEditor(cod){
   EDIT_CAT=p.categoria;EDIT_COD=p.codigo;
   PREVFOTO.e={1:p.foto1?fotoURL(p.foto1,true):null,2:p.foto2?fotoURL(p.foto2,true):null};AI_FOTO.e={1:null,2:null};
   $("modal").innerHTML='<h2>✎ Editar peça</h2><div class="sub" style="margin-bottom:10px">'+esc(p.codigo)+' · '+esc(CATNOME[p.categoria]||p.categoria)+'</div>'
+    +'<div class="fld" style="margin-bottom:10px"><label>Categoria</label>'+sel("e_cat",CATS,p.categoria)+'</div>'
     +'<div class="addgrid"><div id="eForm">'+formHTML("e",p.categoria,p)+'</div>'
     +'<div><div class="prevwrap"><div class="prevlbl">👁️ Prévia na loja</div><div class="vprev" id="ePrev"></div></div></div></div>'
     +'<div style="display:flex;gap:8px;margin-top:16px"><button id="eSalvar" style="flex:1">Salvar</button><button class="sec" id="eCancel">Cancelar</button><button class="danger mini" id="eDel">🗑 Excluir</button></div>'
@@ -614,9 +615,10 @@ function abrirEditor(cod){
   $("eCancel").addEventListener("click",fecharModal);
   $("eDel").addEventListener("click",()=>excluirPeca(p.codigo));
   $("eSalvar").addEventListener("click",()=>salvarEdicao(p));
+  var ecat=$("e_cat");if(ecat)ecat.addEventListener("change",function(){EDIT_CAT=ecat.value;$("eForm").innerHTML=formHTML("e",EDIT_CAT,p);atualizarPrev("e");syncFotoThumbs("e");});
 }
 async function salvarEdicao(p){
-  var cat=p.categoria,row=coletar("e",cat);
+  var cat=($("e_cat")?$("e_cat").value:p.categoria),row=coletar("e",cat);
   row.status=$("e_status").value;row.disponivel=$("e_vis").value==="true";
   $("eSalvar").disabled=true;
   try{
