@@ -175,7 +175,8 @@
       var hint=ns>1?'<span class="swipehint">↔ '+(livro?'capa + sinopse':'2 fotos')+'</span>':'';
       var navs=ns>1?'<button class="cnav prev" aria-label="foto anterior">‹</button><button class="cnav next" aria-label="próxima foto">›</button>':'';
       var tagTxt=d.categoria==='moda'?((d.subcategoria&&subName[d.subcategoria])?subEmo[d.subcategoria]+' '+subName[d.subcategoria]:'👗 Moda'):(nameOf[d.categoria]?emoOf[d.categoria]+' '+nameOf[d.categoria]:'');
-      var ach=d.categoria==='achadinhos'&&/^https:\/\//i.test(d.link_afiliado||'');
+      var linkAf=(function(u){u=String(u||'').trim();var m=u.match(/https?:\/\/[^\s"'<>]+/i);if(m)return m[0];var dd=u.match(/[\w-]+(?:\.[\w-]+)+(?:\/[^\s"'<>]*)?/);return dd?('https://'+dd[0]):'';})(d.link_afiliado);
+      var ach=d.categoria==='achadinhos'&&!!linkAf;
       var reuso=d.categoria!=='achadinhos'&&d.selo!=='novo';
       var val=Number(d.preco)||0,ref=Number(d.preco_ref)||0,ph;
       if(ref>val&&val>0)ph='<div class="cprice"><span class="pold">'+preco(ref)+'</span> '+preco(val)+' <span class="psave">-'+Math.round((1-val/ref)*100)+'%</span></div>';
@@ -195,7 +196,7 @@
         +(d.veste?'<div class="cveste">👶 veste '+esc(d.veste)+'</div>':'')
 
         +ph+(ach
-          ?'<a class="cbtn affbtn" href="'+esc(d.link_afiliado)+'" target="_blank" rel="noopener noreferrer sponsored nofollow" data-cod="'+esc(d.codigo)+'">🛍️ Ver '+(d.loja&&d.loja!=='Outra'?'na '+esc(d.loja):'oferta')+' ↗</a>'
+          ?'<a class="cbtn affbtn" href="'+esc(linkAf)+'" target="_blank" rel="noopener noreferrer sponsored nofollow" data-cod="'+esc(d.codigo)+'">🛍️ Ver '+(d.loja&&d.loja!=='Outra'?'na '+esc(d.loja):'oferta')+' ↗</a>'
             +'<div class="cafil">🔗 Link de afiliado · preço conferido em '+dataBR(d.atualizado_em)+', pode mudar na loja</div>'
           :(sold?'<div class="cbtn sold">✔ Vendido</div>':reserv?'<div class="cbtn sold" style="background:#cf821d">Reservado</div>':(d.categoria==='achadinhos'?'':'<button type="button" class="cbtn addbtn" data-cod="'+esc(d.codigo)+'" data-nome="'+esc(d.titulo)+'" data-preco="'+val+'" data-ref="'+ref+'" data-agua="'+((IMP[d.categoria]||{}).agua||0)+'" data-co2="'+((IMP[d.categoria]||{}).co2||0)+'" data-papel="'+((IMP[d.categoria]||{}).papel||0)+'" data-plast="'+((IMP[d.categoria]||{}).plastico||0)+'" data-peso="'+(Number(d.peso)>0?d.peso:(DIMPAD[d.categoria]||DIMPAD._)[0])+'" data-larg="'+(Number(d.largura)>0?d.largura:(DIMPAD[d.categoria]||DIMPAD._)[1])+'" data-alt="'+(Number(d.altura)>0?d.altura:(DIMPAD[d.categoria]||DIMPAD._)[2])+'" data-comp="'+(Number(d.comprimento)>0?d.comprimento:(DIMPAD[d.categoria]||DIMPAD._)[3])+'">➕ Adicionar</button>')))
         +'</div></div>';}).join('');
