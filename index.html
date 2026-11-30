@@ -176,8 +176,8 @@
       var navs=ns>1?'<button class="cnav prev" aria-label="foto anterior">‹</button><button class="cnav next" aria-label="próxima foto">›</button>':'';
       var tagTxt=d.categoria==='moda'?((d.subcategoria&&subName[d.subcategoria])?subEmo[d.subcategoria]+' '+subName[d.subcategoria]:'👗 Moda'):(nameOf[d.categoria]?emoOf[d.categoria]+' '+nameOf[d.categoria]:'');
       var linkAf=(function(u){u=String(u||'').trim();var m=u.match(/https?:\/\/[^\s"'<>]+/i);if(m)return m[0];var dd=u.match(/[\w-]+(?:\.[\w-]+)+(?:\/[^\s"'<>]*)?/);return dd?('https://'+dd[0]):'';})(d.link_afiliado);
-      var ach=d.categoria==='achadinhos'&&!!linkAf;
-      var reuso=d.categoria!=='achadinhos'&&d.selo!=='novo';
+      var ach=!!linkAf;
+      var reuso=!ach&&d.selo!=='novo';
       var val=Number(d.preco)||0,ref=Number(d.preco_ref)||0,ph;
       if(ref>val&&val>0)ph='<div class="cprice"><span class="pold">'+preco(ref)+'</span> '+preco(val)+' <span class="psave">-'+Math.round((1-val/ref)*100)+'%</span></div>';
       else ph='<div class="cprice">'+(val?preco(val):'a combinar')+'</div>';
@@ -201,7 +201,7 @@
           :(sold?'<div class="cbtn sold">✔ Vendido</div>':reserv?'<div class="cbtn sold" style="background:#cf821d">Reservado</div>':(d.categoria==='achadinhos'?'':'<button type="button" class="cbtn addbtn" data-cod="'+esc(d.codigo)+'" data-nome="'+esc(d.titulo)+'" data-preco="'+val+'" data-ref="'+ref+'" data-agua="'+((IMP[d.categoria]||{}).agua||0)+'" data-co2="'+((IMP[d.categoria]||{}).co2||0)+'" data-papel="'+((IMP[d.categoria]||{}).papel||0)+'" data-plast="'+((IMP[d.categoria]||{}).plastico||0)+'" data-peso="'+(Number(d.peso)>0?d.peso:(DIMPAD[d.categoria]||DIMPAD._)[0])+'" data-larg="'+(Number(d.largura)>0?d.largura:(DIMPAD[d.categoria]||DIMPAD._)[1])+'" data-alt="'+(Number(d.altura)>0?d.altura:(DIMPAD[d.categoria]||DIMPAD._)[2])+'" data-comp="'+(Number(d.comprimento)>0?d.comprimento:(DIMPAD[d.categoria]||DIMPAD._)[3])+'">➕ Adicionar</button>')))
         +'</div></div>';}).join('');
     document.getElementById('catalogo').innerHTML='<style>'+dyn+'</style>'+radios+bar+subbar+'<div class="grid">'+cards+'</div>';
-    if(itens.some(function(d){return d.categoria==='achadinhos';})){var ft=document.querySelector('.vftr');if(ft&&!ft.querySelector('.affnote')){var n=document.createElement('span');n.className='affnote';n.textContent='✨ Achadinhos são indicações de produtos de lojas parceiras: a compra é feita direto na loja, e podemos receber uma comissão pela indicação, sem custo extra para você.';ft.appendChild(n);}}
+    if(itens.some(function(d){return String(d.link_afiliado||'').trim()!=='';})){var ft=document.querySelector('.vftr');if(ft&&!ft.querySelector('.affnote')){var n=document.createElement('span');n.className='affnote';n.textContent='✨ Achadinhos são indicações de produtos de lojas parceiras: a compra é feita direto na loja, e podemos receber uma comissão pela indicação, sem custo extra para você.';ft.appendChild(n);}}
     // tira do carrinho peças que já foram vendidas
     try{var cart=JSON.parse(localStorage.getItem('brechoCarrinho')||'{}')||{},ok={},mud=false;itens.forEach(function(d){ok[d.codigo]=1;});
       Object.keys(cart).forEach(function(k){if(!ok[k]){delete cart[k];mud=true;}});if(mud)localStorage.setItem('brechoCarrinho',JSON.stringify(cart));}catch(e){}

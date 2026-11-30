@@ -282,13 +282,13 @@ function makeThumb(dataUrl,maxW){return new Promise(res=>{try{const img=new Imag
 /* ---- regras por categoria ---- */
 function campos(cat){
   if(cat==="livros") return ["foto1","titulo","tam","sinopse","preco","ref"];
-  if(cat==="moda") return ["foto1","foto2","titulo","desc","sub","tam","veste","cor","preco","ref"];
-  if(cat==="uniforme") return ["foto1","foto2","titulo","desc","tam","veste","cor","preco","ref"];
-  if(cat==="brinquedo") return ["foto1","foto2","titulo","desc","tam","veste","preco","ref"];
-  if(cat==="sapatos") return ["foto1","foto2","titulo","desc","tam","cor","preco","ref"];
-  if(cat==="beleza") return ["foto1","foto2","titulo","desc","preco","ref"];
+  if(cat==="moda") return ["foto1","foto2","titulo","desc","sub","tam","veste","cor","preco","ref","link","loja"];
+  if(cat==="uniforme") return ["foto1","foto2","titulo","desc","tam","veste","cor","preco","ref","link","loja"];
+  if(cat==="brinquedo") return ["foto1","foto2","titulo","desc","tam","veste","preco","ref","link","loja"];
+  if(cat==="sapatos") return ["foto1","foto2","titulo","desc","tam","cor","preco","ref","link","loja"];
+  if(cat==="beleza") return ["foto1","foto2","titulo","desc","preco","ref","link","loja"];
   if(cat==="achadinhos") return ["foto1","titulo","desc","link","loja","entrega","preco","ref"];
-  return ["foto1","foto2","titulo","desc","tam","cor","preco","ref"];
+  return ["foto1","foto2","titulo","desc","tam","cor","preco","ref","link","loja"];
 }
 function tamLabel(cat){return cat==="livros"?"Autor":cat==="sapatos"?"Número":"Tamanho";}
 function tamPh(cat){return cat==="livros"?"Ex.: Augusto Cury":cat==="sapatos"?"Ex.: 34":"Ex.: 06";}
@@ -401,7 +401,7 @@ var PREVFOTO={a:{1:null,2:null},e:{1:null,2:null}};
 var AI_FOTO={a:{1:null,2:null},e:{1:null,2:null}};
 var EDIT_CAT="",EDIT_COD="";var ADD_PREFILL=null;var MEU_FORN=null,SOU_ADMIN=false,FORNS=[],FORNNOME={};
 function cardHTML(d){
-  var livro=d.cat==="livros",ach=d.cat==="achadinhos",sold=d.status==="vendido";
+  var livro=d.cat==="livros",ach=((d.link_afiliado||"").trim()!==""),sold=d.status==="vendido";
   var slides="",ns=0;
   (d._slides||[]).forEach(function(s){
     if(s.img){slides+='<div class="slide"><img src="'+s.img+'" alt=""></div>';ns++;}
@@ -431,7 +431,7 @@ function cardHTML(d){
 function getPrev(px,cat){
   function v(f){var el=$(px+"_"+f);return el?el.value:"";}
   var d={cat:cat,sub:v("sub"),titulo:v("titulo"),desc:v("desc"),tam:v("tam"),veste:v("veste"),cor:combinaCor(v("cor"),v("cor2")),
-    preco:v("preco"),ref:v("ref"),sinopse:v("sinopse"),loja:v("loja"),entrega:v("entrega"),
+    preco:v("preco"),ref:v("ref"),sinopse:v("sinopse"),loja:v("loja"),entrega:v("entrega"),link_afiliado:v("link"),
     rotulo:rotuloDe(cat),status:(px==="e"&&$("e_status")?$("e_status").value:"disponivel"),codigo:(px==="e"?EDIT_COD:"")};
   var f1=PREVFOTO[px][1],f2=PREVFOTO[px][2];
   d._slides=[];
@@ -650,7 +650,7 @@ function coletar(px,cat){
     sinopse:cat==="livros"?v("sinopse"):"",
     cor:cs.indexOf("cor")>=0?combinaCor(v("cor"),v("cor2")):"",
     preco:num(v("preco")),preco_ref:num(v("ref"))};
-  if(cat==="achadinhos"){row.link_afiliado=v("link");row.loja=v("loja");row.entrega=v("entrega");}
+  row.link_afiliado=v("link");row.loja=v("loja");if(cat==="achadinhos")row.entrega=v("entrega");
   var pz=num(v("peso")),lg=num(v("larg")),al=num(v("alt")),cp=num(v("comp"));
   row.peso=pz||null;row.largura=lg||null;row.altura=al||null;row.comprimento=cp||null;
   return row;
