@@ -372,8 +372,8 @@ function fieldHTML(px,f,cat,d){
     case "preco": return fld(lab("Preço de venda (R$)")+inp(px+"_preco",d.preco,"30,00"));
     case "ref": return fld(lab("Preço de referência / novo (R$, opcional)")+inp(px+"_ref",d.preco_ref,"60,00")+'<button type="button" class="sec mini btnmerc" data-px="'+px+'" style="margin-top:6px">🔎 Ver preço novo no mercado</button>');
     case "link": return fld(lab("Link de afiliado")+inp(px+"_link",d.link_afiliado,"https://..."));
-    case "loja": return fld(lab("Loja")+inp(px+"_loja",d.loja,"Ex.: Shopee, Mercado Livre"));
-    case "entrega": return fld(lab("Entrega")+inp(px+"_entrega",d.entrega,"full / gratis / full-gratis"));
+    case "loja": return fld(lab("Loja")+sel(px+"_loja",[["","— selecione —"],["Mercado Livre","Mercado Livre"],["Shopee","Shopee"],["Amazon","Amazon"],["AliExpress","AliExpress"],["Magalu","Magalu"],["Americanas","Americanas"],["Shein","Shein"],["Outra","Outra"]],d.loja||""));
+    case "entrega": return fld(lab("Entrega")+sel(px+"_entrega",[["","— sem selo —"],["full","🚚 Full"],["gratis","📦 Frete grátis"],["full-gratis","🚚 Full + Frete grátis"]],d.entrega||""));
   }
   return "";
 }
