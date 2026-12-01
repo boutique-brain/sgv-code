@@ -127,7 +127,8 @@
     </div>
     <div class="tabs">
       <button class="tab on" data-tab="pecas">📦 Peças</button>
-      <button class="tab" data-tab="vendas">🧾 Vendas</button>
+      <button class="tab" data-tab="vendidas">💰 Vendidas</button>
+      <button class="tab" data-tab="pedidos">🧾 Pedidos</button>
       <button class="tab" data-tab="add">➕ Adicionar peça</button>
       <button class="tab" data-tab="expr">⚡ Expresso</button>
       <button class="tab admin-only hid" data-tab="triagem">🔎 Triagem<span id="triBadge" class="tribadge"></span></button>
@@ -158,17 +159,22 @@
       <div id="triVazio" class="empty hid">Nenhuma peça aguardando triagem. 🎉</div>
     </div>
 
-    <!-- VENDAS -->
-    <div id="tab-vendas" class="hid">
-      <div class="kpis" id="vendasKpis"></div>
+    <!-- PECAS VENDIDAS -->
+    <div id="tab-vendidas" class="hid">
+      <div class="kpis" id="vendidasKpis"></div>
       <h2 style="font-size:16px;margin:6px 0 2px">💰 Peças vendidas</h2>
       <div class="sub" id="vendidasInfo" style="margin-bottom:8px"></div>
       <div id="vendidasLista" class="lista"></div>
       <div id="vendidasVazio" class="empty hid">Nenhuma peça marcada como vendida ainda.</div>
-      <h2 style="font-size:16px;margin:22px 0 2px">🧾 Pedidos do carrinho</h2>
+    </div>
+
+    <!-- PEDIDOS CONFIRMADOS -->
+    <div id="tab-pedidos" class="hid">
+      <div class="kpis" id="pedidosKpis"></div>
+      <h2 style="font-size:16px;margin:6px 0 2px">🧾 Pedidos confirmados</h2>
       <div class="sub" id="vendasInfo" style="margin-bottom:8px"></div>
       <div id="vendasLista"></div>
-      <div id="vendasVazio" class="empty hid">Nenhum pedido pelo carrinho ainda. Assim que um cliente finalizar no WhatsApp, aparece aqui.</div>
+      <div id="vendasVazio" class="empty hid">Nenhum pedido pelo carrinho ainda. Assim que um cliente finalizar, aparece aqui.</div>
     </div>
 
     <!-- ADICIONAR -->
@@ -481,12 +487,13 @@ document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
   var k=t.getAttribute("data-tab");
   $("tab-pecas").classList.toggle("hid",k!=="pecas");
-  $("tab-vendas").classList.toggle("hid",k!=="vendas");
+  $("tab-vendidas").classList.toggle("hid",k!=="vendidas");
+  $("tab-pedidos").classList.toggle("hid",k!=="pedidos");
   $("tab-add").classList.toggle("hid",k!=="add");
   $("tab-fornec").classList.toggle("hid",k!=="fornec");
   $("tab-expr").classList.toggle("hid",k!=="expr");
   $("tab-triagem").classList.toggle("hid",k!=="triagem");
-  if(k==="vendas")carregarVendas();
+  if(k==="vendidas"||k==="pedidos")carregarVendas();
   if(k==="fornec")carregarFornecedores();
   if(k==="expr")montarExpr();
   if(k==="triagem")carregarTriagem();
@@ -669,7 +676,7 @@ $("aCat").addEventListener("change",function(){ADD_PREFILL=null;montarAdd();});
 function irParaAdd(){
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
   var at=document.querySelector('.tab[data-tab="add"]');if(at)at.classList.add("on");
-  $("tab-pecas").classList.add("hid");$("tab-vendas").classList.add("hid");$("tab-add").classList.remove("hid");
+  $("tab-pecas").classList.add("hid");$("tab-vendidas").classList.add("hid");$("tab-pedidos").classList.add("hid");$("tab-add").classList.remove("hid");
 }
 function clonarPeca(cod){
   var p=PECAS.find(x=>x.codigo===cod);if(!p)return;
@@ -909,9 +916,9 @@ async function carregarVendas(){
   var arr=error?[]:(data||[]);PEDIDOS=arr;
   var now=new Date(),mesIni=new Date(now.getFullYear(),now.getMonth(),1).getTime(),totMes=0,qtdMes=0;
   arr.forEach(p=>{var t=Number(p.total)||0;if(new Date(p.criado_em).getTime()>=mesIni){totMes+=t;qtdMes++;}});
-  $("vendasKpis").innerHTML='<div class="kpi"><b>'+vend.length+'</b><span>peças vendidas</span></div>'
-    +'<div class="kpi"><b>'+preco(totVend)+'</b><span>valor em peças vendidas</span></div>'
-    +'<div class="kpi"><b>'+arr.length+'</b><span>pedidos pelo carrinho</span></div>'
+  if($("vendidasKpis"))$("vendidasKpis").innerHTML='<div class="kpi"><b>'+vend.length+'</b><span>peças vendidas</span></div>'
+    +'<div class="kpi"><b>'+preco(totVend)+'</b><span>valor em peças vendidas</span></div>';
+  if($("pedidosKpis"))$("pedidosKpis").innerHTML='<div class="kpi"><b>'+arr.length+'</b><span>pedidos pelo carrinho</span></div>'
     +'<div class="kpi"><b>'+preco(totMes)+'</b><span>pedidos este mês</span></div>';
   $("vendasInfo").textContent="Cada pedido é registrado quando o cliente clica em finalizar no WhatsApp.";
   if(!error)$("vendasVazio").classList.toggle("hid",arr.length>0);
