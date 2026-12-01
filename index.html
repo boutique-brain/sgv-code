@@ -303,7 +303,7 @@ main{position:relative}
 .meta span{display:inline-flex;align-items:center;gap:5px}
 .meta .dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
 .cod{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--caramel)}
-.add{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;background:var(--olive);color:var(--cream);font-weight:600;font-size:.96rem;overflow:hidden;transition:background .3s var(--ease-out),transform .3s var(--ease-out)}
+.add{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;background:var(--olive);color:var(--cream);font-weight:600;font-size:.96rem;overflow:hidden;transition:background .3s var(--ease-out),transform .3s var(--ease-out)}.add.aff{background:linear-gradient(135deg,#ee6a2d,#d24b12);text-decoration:none}.loja-sel img{height:18px;width:auto;max-width:84px;vertical-align:middle;display:inline-block}.frete-sel{display:inline-block;color:#1f6b33;background:#e8f5ec;border:1px solid #b6ddc2;border-radius:20px;padding:1px 8px;font-size:.72rem;font-weight:800}.aff-note{display:block;font-size:.66rem;color:#9a7a52;margin-top:7px;line-height:1.35}
 .add:hover{background:var(--olive-hover)}
 .add:active{transform:scale(.97)}
 .add svg{width:18px;height:18px;transition:transform .5s var(--ease-back)}
@@ -998,6 +998,10 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
 const brl = v => 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const cleanAff = u => { u = String(u || '').trim(); const m = u.match(/https?:\/\/[^\s"'<>]+/i); if (m) return m[0]; const dd = u.match(/[\w-]+(?:\.[\w-]+)+(?:\/[^\s"'<>]*)?/); return dd ? 'https://' + dd[0] : ''; };
+const slugLoja = l => norm(l).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const lojaTag = l => l ? `<span class="loja-sel"><img src="lojas/${slugLoja(l)}.png" alt="${esc(l)}" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('\u{1F3EC} '+this.alt))"></span>` : '';
+const entregaTag = e => { const t = e === 'full' ? '\u{1F69A} Full' : e === 'gratis' ? '\u{1F4E6} Frete grátis' : e === 'full-gratis' ? '\u{1F69A} Full · grátis' : ''; return t ? `<span class="frete-sel">${t}</span>` : ''; };
 const foto = (p, thumb) => { if (!p) return ''; const f = thumb ? p.replace(/\.(\w+)$/, '-t.$1') : p; return SB + '/storage/v1/object/public/' + BUCKET + '/' + f.split('/').map(encodeURIComponent).join('/'); };
 const H = (extra) => Object.assign({apikey: KEY, Authorization: 'Bearer ' + KEY}, extra || {});
 const api = path => fetch(SB + '/rest/v1/' + path, {headers: H()}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
@@ -1046,10 +1050,13 @@ function cardHTML(d, i) {
   if (d.tamanho) metaBits.push(`<span>${esc(d.rotulo_tam || 'Tam')}: ${esc(d.tamanho)}</span>`);
   if (d.cor && !livro) metaBits.push(`<span><i class="dot" aria-hidden="true"></i>${esc(d.cor)}</span>`);
   if (d.veste) metaBits.push(`<span>Veste ${esc(d.veste)}</span>`);
+  const aff = cleanAff(d.link_afiliado);
+  if (aff) { if (d.loja) metaBits.push(lojaTag(d.loja)); if (d.entrega) metaBits.push(entregaTag(d.entrega)); }
   const second = alt ? `<img class="b" src="${esc(foto(alt, true))}" alt="" loading="lazy" decoding="async">` : (livro && d.sinopse ? `<div class="sinopse" aria-hidden="true"><b>Sinopse</b>${esc(d.sinopse)}</div>` : '');
   const peek = alt ? '<span class="peek" aria-hidden="true">Peça real</span>' : (livro && d.sinopse ? '<span class="peek" aria-hidden="true">Sinopse</span>' : '');
-  const btn = sold ? `<button class="add" type="button" disabled>Vendido</button>` : res ? `<button class="add" type="button" disabled>Reservado</button>` :
-    `<button class="add" type="button" data-add="${esc(d.codigo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button>`;
+  const btn = sold ? `<button class="add" type="button" disabled>Vendido</button>` : res ? `<button class="add" type="button" disabled>Reservado</button>` : aff
+    ? `<a class="add aff" href="${esc(aff)}" target="_blank" rel="noopener sponsored nofollow">Ver na ${esc(d.loja && d.loja !== 'Outra' ? d.loja : 'loja')} ↗</a>`
+    : `<button class="add" type="button" data-add="${esc(d.codigo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button>`;
   return `<article class="card${sold ? ' sold' : ''}" data-cod="${esc(d.codigo)}" style="--i:${i % 8};--d:${dd}s">
     <div class="tilt">
       ${val ? `<div class="tag" aria-hidden="true"><span class="string"></span><span class="lbl">${off ? `<span class="was">${brl(ref)}</span>` : ''}<span class="now">${brl(val).replace(',00', '')}</span></span></div>` : ''}
@@ -1061,7 +1068,7 @@ function cardHTML(d, i) {
         ${metaBits.length ? `<div class="meta">${metaBits.join('')}</div>` : ''}
         <p class="sr">${off ? `De ${brl(ref)} por ${brl(val)}.` : val ? `Preço ${brl(val)}.` : ''}</p>
         <span class="cod">${esc(d.codigo)}</span>
-        ${btn}
+        ${btn}${aff ? `<span class="aff-note">Link de afiliado · a compra é feita na loja parceira.</span>` : ''}
       </div>
     </div>
   </article>`;
@@ -1544,6 +1551,7 @@ function openSheet(cod) {
   shPics = picsOf(d);
   const val = Number(d.preco) || 0, ref = Number(d.preco_ref) || 0, off = ref > val && val > 0 ? Math.round((1 - val / ref) * 100) : 0;
   const sold = isSold(d), res = isRes(d), cat = (CATS.find(c => c.k === d.categoria) || {}).n, sub = (SUBS.find(s => s.k === d.subcategoria) || {}).n;
+  const affS = cleanAff(d.link_afiliado);
   shGal.innerHTML = `<div class="sh-main" id="shMain" style="background-image:url('${esc(foto(shPics[0], true))}')">${shPics[0] ? `<img src="${esc(foto(shPics[0], false))}" alt="${esc(d.titulo)}">` : ''}<span class="badge${d.selo === 'novo' ? ' novo' : ''}">${d.selo === 'novo' ? 'Novo' : 'Reúso'}</span><span class="sh-hint" aria-hidden="true">${FINE.matches ? 'Passe o mouse para ver de perto' : 'Toque para ampliar'}</span></div>` +
     (shPics.length > 1 ? `<div class="sh-thumbs" role="group" aria-label="Fotos">${shPics.map((p, i) => `<button type="button" data-ti="${i}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}"><img src="${esc(foto(p, true))}" alt=""></button>`).join('')}</div>` : '');
   const chips = [];
@@ -1551,8 +1559,11 @@ function openSheet(cod) {
   if (d.tamanho) chips.push(`<span>${esc(d.rotulo_tam || 'Tamanho')}: <b>${esc(d.tamanho)}</b></span>`);
   if (d.veste) chips.push(`<span>Veste <b>${esc(d.veste)}</b></span>`);
   if (d.cor && !livro) chips.push(`<span>Cor: <b>${esc(d.cor)}</b></span>`);
-  const btn = sold ? `<button class="add" type="button" disabled><span>Vendido</span></button>` : res ? `<button class="add" type="button" disabled><span>Reservado</span></button>` :
-    `<button class="add" type="button" data-add="${esc(d.codigo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar ao pedido</span></button>`;
+  if (affS && d.loja) chips.push(`<span>Loja: ${lojaTag(d.loja)}</span>`);
+  if (affS && d.entrega) chips.push(`<span>${entregaTag(d.entrega)}</span>`);
+  const btn = sold ? `<button class="add" type="button" disabled><span>Vendido</span></button>` : res ? `<button class="add" type="button" disabled><span>Reservado</span></button>` : affS
+    ? `<a class="add aff" href="${esc(affS)}" target="_blank" rel="noopener sponsored nofollow"><span>Ver na ${esc(d.loja && d.loja !== 'Outra' ? d.loja : 'loja')} ↗</span></a>`
+    : `<button class="add" type="button" data-add="${esc(d.codigo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar ao pedido</span></button>`;
   let k = 0;
   shCon.innerHTML = `<div class="sh-top" style="--s:${k++}"><span class="cod">${esc(d.codigo)}</span></div>
     <h2 id="shT" style="--s:${k++}">${esc(d.titulo)}</h2>
@@ -1608,7 +1619,7 @@ document.addEventListener('keydown', e => {
 /* ---------- carregar catálogo ---------- */
 function load() {
   if (!SB || !KEY) { grid.innerHTML = '<div class="empty"><h3>Catálogo indisponível.</h3></div>'; return; }
-  api('pecas?select=codigo,titulo,descricao,categoria,subcategoria,rotulo_tam,tamanho,veste,cor,preco,preco_ref,sinopse,status,selo,foto1,foto2,link_afiliado,disponivel,peso,largura,altura,comprimento&disponivel=is.true&order=criado_em.desc')
+  api('pecas?select=codigo,titulo,descricao,categoria,subcategoria,rotulo_tam,tamanho,veste,cor,preco,preco_ref,sinopse,status,selo,foto1,foto2,link_afiliado,loja,entrega,disponivel,peso,largura,altura,comprimento&disponivel=is.true&order=criado_em.desc')
     .then(rows => {
       ITEMS = rows.filter(d => d.categoria !== 'achadinhos' || d.link_afiliado).map(d => Object.assign(d, {_q: norm([d.titulo, d.descricao, d.codigo, d.tamanho, d.veste, d.cor, d.sinopse, (CATS.find(c => c.k === d.categoria) || {}).n, (SUBS.find(s => s.k === d.subcategoria) || {}).n].join(' '))}));
       ITEMS.sort((a, b) => (isSold(a) || isRes(a)) - (isSold(b) || isRes(b)));
