@@ -255,7 +255,7 @@ main{position:relative}
 .subc:hover{border-color:var(--olive)}
 .subc[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:var(--cream)}
 /* grade */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:clamp(18px,2.2vw,28px);margin-top:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:clamp(18px,2.2vw,28px);margin-top:34px}@media (max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.loading .sk{grid-template-columns:1fr 1fr;gap:12px}}
 .card{position:relative;opacity:0}
 .card.seen{animation:cardIn .9s var(--ease-out) both;animation-delay:calc(var(--i,0)*65ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
