@@ -131,7 +131,7 @@ input,textarea,select{font:inherit}
 @keyframes rays{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}65%{opacity:.85;transform:scale(1) rotate(6deg)}100%{opacity:0;transform:scale(1.2) rotate(10deg)}}
 @keyframes sheen{from{transform:translateX(-40px)}to{transform:translateX(80px)}}
 @keyframes txtGold{20%,60%{color:#e9be5c}}
-.nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;align-items:baseline}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;align-items:baseline;margin-right:auto;margin-left:clamp(14px,2.5vw,36px)}
 .nav ul a{position:relative;display:inline-block;padding:6px 1px;text-decoration:none;font-weight:600;font-size:.95rem;text-shadow:var(--tshadow);--hc:#f0cf7e}
 .nav.solid ul a{text-shadow:none;--hc:var(--olive)}
 /* letras que rolam para cima e voltam douradas */
@@ -791,7 +791,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .stitch .mask{stroke-dashoffset:0}
   .tag{transform:rotate(3deg)}
 }
-.logo-img{height:clamp(44px,4.6vw,64px);width:auto;display:block}.logo-ft{height:54px}@media (max-width:560px){.pastas{gap:3px;margin-top:6px;padding:2px 0 3px}.pasta{flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:66px;padding:4px 3px 2px;background:none;border:0;border-radius:13px;font-size:.655rem;white-space:normal;text-align:center;line-height:1.1;box-shadow:none}.pasta:hover{transform:none;box-shadow:none;border-color:transparent}.pasta .ic{width:50px;height:50px;border-radius:50%;background:var(--paper);border:1.5px solid rgba(74,53,38,.16);box-shadow:0 6px 13px -9px rgba(74,53,38,.65)}.pasta .ic svg{width:22px;height:22px}.pasta .n{position:absolute;top:-1px;left:50%;transform:translateX(8px);min-width:16px;padding:1px 4px;font-size:.55rem;font-weight:700;border-radius:999px;background:var(--caramel);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22)}.pasta[aria-pressed="true"]{background:none;color:var(--ink)}.pasta[aria-pressed="true"] .ic{background:var(--ink);border-color:var(--ink);color:#f0cf7e;box-shadow:0 6px 14px -8px rgba(74,53,38,.85)}.pasta[aria-pressed="true"] .n{background:var(--caramel);color:#fff}.shopbar{margin-top:12px;padding-top:9px;padding-bottom:8px}.search input{height:44px;font-size:.95rem;border-radius:13px;padding:0 44px 0 46px}.search .mag{left:16px}.subs.on{margin-top:8px}.qinfo{margin-top:5px;margin-bottom:0;font-size:.84rem;min-height:0}}</style>
+.logo-img{height:clamp(44px,4.6vw,64px);width:auto;display:block}.logo-ft{height:54px}.shopbar .search{max-height:0;overflow:hidden;opacity:0;margin:0;transition:max-height .45s var(--ease-out),opacity .35s var(--ease-out),margin .35s var(--ease-out)}.shopbar.srch .search{max-height:92px;opacity:1}.srch-b{display:none}@media (max-width:1040px){.icbtn.srch-b{display:inline-flex}}@media (max-width:560px){.pastas{gap:3px;margin-top:6px;padding:2px 0 3px}.pasta{flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:66px;padding:4px 3px 2px;background:none;border:0;border-radius:13px;font-size:.655rem;white-space:normal;text-align:center;line-height:1.1;box-shadow:none}.pasta:hover{transform:none;box-shadow:none;border-color:transparent}.pasta .ic{width:50px;height:50px;border-radius:50%;background:var(--paper);border:1.5px solid rgba(74,53,38,.16);box-shadow:0 6px 13px -9px rgba(74,53,38,.65)}.pasta .ic svg{width:22px;height:22px}.pasta .n{position:absolute;top:-1px;left:50%;transform:translateX(8px);min-width:16px;padding:1px 4px;font-size:.55rem;font-weight:700;border-radius:999px;background:var(--caramel);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22)}.pasta[aria-pressed="true"]{background:none;color:var(--ink)}.pasta[aria-pressed="true"] .ic{background:var(--ink);border-color:var(--ink);color:#f0cf7e;box-shadow:0 6px 14px -8px rgba(74,53,38,.85)}.pasta[aria-pressed="true"] .n{background:var(--caramel);color:#fff}.shopbar{margin-top:12px;padding-top:9px;padding-bottom:8px}.search input{height:44px;font-size:.95rem;border-radius:13px;padding:0 44px 0 46px}.search .mag{left:16px}.subs.on{margin-top:8px}.qinfo{margin-top:5px;margin-bottom:0;font-size:.84rem;min-height:0}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -813,8 +813,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <li><a href="#como" data-roll>Como funciona</a></li>
     <li><a href="#duvidas" data-roll>Dúvidas</a></li>
     <li><a href="#pedidos" data-roll data-mp>Meus pedidos<span class="mp-n" aria-hidden="true"></span></a></li>
+    <li><a href="#" id="navBuscar" data-roll>Buscar</a></li>
   </ul>
   <div class="nav-r">
+    <button class="icbtn srch-b" id="searchBtn" type="button" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <a class="icbtn wa-b" href="https://wa.me/5511992544057" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="t">WhatsApp</span>
     </a>
@@ -1264,6 +1266,9 @@ function toGrid() {
 const qIn = $('q'), qX = $('qx'); let qT = null;
 qIn.addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { query = qIn.value.trim(); qX.classList.toggle('on', !!qIn.value); if (query && fCat !== 'todos') { fCat = 'todos'; fSub = 'todos'; renderFilters(); } shownMax = PAGE; renderGrid(); }, 140); });
 qIn.addEventListener('keydown', e => { if (e.key === 'Escape') { qIn.value = ''; qIn.dispatchEvent(new Event('input')); } if (e.key === 'Enter') { qIn.blur(); toGrid(); } });
+function toggleBusca(o){var sb=$('shopbar');if(!sb)return;var w=(o===undefined)?!sb.classList.contains('srch'):o;sb.classList.toggle('srch',w);if(w){setTimeout(function(){try{qIn.focus();}catch(e){}},160);}else if(qIn&&qIn.value){qIn.value='';qIn.dispatchEvent(new Event('input'));}}
+var _nb=$('navBuscar');if(_nb)_nb.addEventListener('click',function(e){e.preventDefault();toggleBusca();});
+var _sbb=$('searchBtn');if(_sbb)_sbb.addEventListener('click',function(){toggleBusca();});
 qX.addEventListener('click', () => { qIn.value = ''; qIn.dispatchEvent(new Event('input')); qIn.focus(); });
 /* barra fixa com sombra */
 const shopbar = $('shopbar');
