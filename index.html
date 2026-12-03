@@ -1624,7 +1624,7 @@ function burst(el, n, dist) {
 const logo = $('logo');
 (() => {
   // letras separadas só para animar (o texto continua exatamente "baúdeachadinhos")
-  const lt = logo.querySelector('.lg-txt'); let li = 0;
+  const lt = logo.querySelector('.lg-txt'); let li = 0; if(!lt){return;}
   const sp = t => [...t].map(ch => `<span class="lt" style="--li:${li++}">${ch}</span>`).join('');
   lt.innerHTML = sp('baú') + `<span class="de">${sp('de')}</span>` + sp('achadinhos');
   if (RM.matches) return;
@@ -1637,7 +1637,7 @@ const logo = $('logo');
 logo.addEventListener('click', () => {
   if (RM.matches) { logo.classList.add('lit'); return; }
   logo.classList.remove('shine'); void logo.offsetWidth; logo.classList.add('shine', 'lit');
-  burst(logo.querySelector('svg'), 14, 46);
+  var _s=logo.querySelector("svg"); if(_s) burst(_s, 14, 46);
   clearTimeout(logo._t); logo._t = setTimeout(() => logo.classList.remove('shine'), 2700);
 });
 
