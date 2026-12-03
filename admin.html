@@ -659,7 +659,7 @@ function coletar(px,cat){
     sinopse:cat==="livros"?v("sinopse"):"",
     cor:cs.indexOf("cor")>=0?combinaCor(v("cor"),v("cor2")):"",
     preco:num(v("preco")),preco_ref:num(v("ref"))};
-  row.link_afiliado=v("link");row.loja=v("loja");row.entrega=v("entrega");
+  row.link_afiliado=v("link")||null;row.loja=v("loja");row.entrega=v("entrega");
   var pz=num(v("peso")),lg=num(v("larg")),al=num(v("alt")),cp=num(v("comp"));
   row.peso=pz||null;row.largura=lg||null;row.altura=al||null;row.comprimento=cp||null;
   return row;
