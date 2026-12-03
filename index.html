@@ -302,14 +302,14 @@ main{position:relative}
 .qinfo{font-size:.92rem;color:var(--ink-2);min-height:1.4em;margin-top:8px}
 .qinfo b{color:var(--ink)}
 /* pastas */
-.pastas{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px;scroll-snap-type:x proximity}
+.pastas{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px;scroll-snap-type:x proximity}
 .pastas::-webkit-scrollbar{display:none}
-.pasta{position:relative;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:76px;padding:4px 3px 2px;background:none;border:0;border-radius:14px;color:var(--ink);font-weight:600;font-size:.72rem;white-space:normal;text-align:center;line-height:1.12;transition:transform .35s var(--ease-out),color .35s var(--ease-out)}
+.pasta{position:relative;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;width:92px;padding:4px 3px 2px;background:none;border:0;border-radius:16px;color:var(--ink);font-weight:600;font-size:.8rem;white-space:normal;text-align:center;line-height:1.12;transition:transform .35s var(--ease-out),color .35s var(--ease-out)}
 .pasta::before{display:none;content:"";position:absolute;left:-1.5px;top:-9px;width:46%;height:10px;border-radius:7px 9px 0 0;background:inherit;border:1.5px solid rgba(74,53,38,.14);border-bottom:0;transition:inherit}
 .pasta:hover{transform:translateY(-2px)}.pasta:hover .ic{border-color:rgba(78,107,45,.5);box-shadow:0 10px 20px -14px rgba(74,53,38,.7)}
-.pasta .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px solid rgba(74,53,38,.16);color:var(--caramel);box-shadow:0 6px 14px -10px rgba(74,53,38,.6);transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
-.pasta .ic svg{width:25px;height:25px}
-.pasta .n{position:absolute;top:-1px;left:50%;transform:translateX(12px);min-width:17px;padding:1px 5px;font-family:var(--mono);font-size:.6rem;font-weight:700;text-align:center;line-height:1.5;border-radius:999px;background:var(--caramel);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pasta .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px solid rgba(74,53,38,.16);color:var(--caramel);box-shadow:0 8px 18px -11px rgba(74,53,38,.6);transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+.pasta .ic svg{width:32px;height:32px}
+.pasta .n{position:absolute;top:1px;left:50%;transform:translateX(17px);min-width:18px;padding:1px 6px;font-family:var(--mono);font-size:.66rem;font-weight:700;text-align:center;line-height:1.5;border-radius:999px;background:var(--caramel);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .pasta[aria-pressed="true"]{color:var(--ink)}
 .pasta[aria-pressed="true"]::before{border-color:var(--ink)}
 .pasta[aria-pressed="true"] .ic{background:var(--ink);border-color:var(--ink);color:#f0cf7e;box-shadow:0 8px 16px -8px rgba(74,53,38,.8)}
@@ -342,7 +342,7 @@ main{position:relative}
 .live .card .ph .a{animation:breathe 11s var(--ease-io) var(--d,-2s) infinite alternate}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
 @media (hover:hover) and (pointer:fine){.card:hover .ph .b,.card:hover .ph .sinopse{opacity:1;transform:scale(1)}}
-@media (hover:none),(pointer:coarse){.live .card .ph .b,.live .card .ph .sinopse{animation:swap 10s var(--ease-io) var(--d,-2s) infinite}}
+@media (hover:none),(pointer:coarse){.live .card .ph .b,.live .card .ph .sinopse,.live .card .peek{animation:swap 10s var(--ease-io) var(--d,-2s) infinite}}
 @keyframes swap{0%,38%{opacity:0}48%,88%{opacity:1}98%,100%{opacity:0}}
 @supports (animation-timeline: view()){
   .ph .par{animation:parY linear both;animation-timeline:view();animation-range:cover}
@@ -361,8 +361,8 @@ a.add{text-decoration:none}
 .sh-con .afl{margin-top:12px}
 .sh-note.aff{background:rgba(138,90,43,.1);color:var(--ink)}
 .off{position:absolute;left:12px;bottom:12px;z-index:2;padding:5px 10px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;font-size:.86rem}
-.peek{position:absolute;right:12px;bottom:12px;z-index:2;padding:5px 10px;border-radius:999px;background:rgba(251,246,234,.92);color:var(--ink);font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
-.card:hover .peek{opacity:0;transform:translateY(6px)}
+.peek{position:absolute;right:12px;bottom:12px;z-index:2;opacity:0;padding:5px 10px;border-radius:999px;background:rgba(251,246,234,.92);color:var(--ink);font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
+.card:hover .peek{opacity:1;transform:none}
 .tag{position:absolute;right:11px;top:-9px;z-index:3;width:64px;transform-origin:50% 0;transform:rotate(4deg);pointer-events:none}
 .live .tag{animation:sway 5.5s var(--ease-io) var(--d,-1.2s) infinite}
 @keyframes sway{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-3deg)}}
@@ -600,8 +600,8 @@ a.add{text-decoration:none}
 /* CELULAR: grade compacta, 4 peças por linha (detalhes ficam na ficha ao tocar) */
 .pr,.add .l2{display:none}
 @media (max-width:560px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin-top:22px}
-  .loading .sk{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-top:22px}
+  .loading .sk{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .loading .sk i{border-radius:10px}
   .tilt{border-radius:10px;box-shadow:0 0 0 1px rgba(74,53,38,.08),0 8px 16px -12px rgba(74,53,38,.55)}
   .ph{aspect-ratio:4/5;border-radius:10px 10px 0 0}
@@ -1180,7 +1180,7 @@ function cardHTML(d, i) {
   if (d.veste) metaBits.push(`<span>Veste ${esc(d.veste)}</span>`);
   const second = alt ? `<img class="b" src="${esc(foto(alt, true))}" alt="" loading="lazy" decoding="async">` : (livro && d.sinopse ? `<div class="sinopse" aria-hidden="true"><b>Sinopse</b>${esc(d.sinopse)}</div>` : '');
   const af = d._af ? afParts(d, false) : null;
-  const peek = af ? '' : (alt && !d.foto2_modelo) ? '<span class="peek" aria-hidden="true">Peça real</span>' : (livro && d.sinopse ? '<span class="peek" aria-hidden="true">Sinopse</span>' : '');
+  const peek = af ? '' : alt ? '<span class="peek" aria-hidden="true">Peça real</span>' : (livro && d.sinopse ? '<span class="peek" aria-hidden="true">Sinopse</span>' : '');
   const badge = af ? '<span class="badge parc">Loja parceira</span>' : `<span class="badge${d.selo === 'novo' ? ' novo' : ''}">${d.selo === 'novo' ? 'Novo' : 'Reúso'}</span>`;
   const btn = af ? af.btn + af.note : sold ? `<button class="add" type="button" disabled>Vendido</button>` : res ? `<button class="add" type="button" disabled>Reservado</button>` :
     `<button class="add" type="button" data-add="${esc(d.codigo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button>`;
@@ -1758,7 +1758,7 @@ document.addEventListener('keydown', e => {
 /* ---------- carregar catálogo ---------- */
 function load() {
   if (!SB || !KEY) { grid.innerHTML = '<div class="empty"><h3>Catálogo indisponível.</h3></div>'; return; }
-  api('pecas?select=codigo,titulo,descricao,categoria,subcategoria,rotulo_tam,tamanho,veste,cor,preco,preco_ref,sinopse,status,selo,foto1,foto2,link_afiliado,loja,entrega,atualizado_em,disponivel,peso,largura,altura,comprimento,foto2_modelo&disponivel=is.true&order=criado_em.desc')
+  api('pecas?select=codigo,titulo,descricao,categoria,subcategoria,rotulo_tam,tamanho,veste,cor,preco,preco_ref,sinopse,status,selo,foto1,foto2,link_afiliado,loja,entrega,atualizado_em,disponivel,peso,largura,altura,comprimento&disponivel=is.true&order=criado_em.desc')
     .then(rows => {
       rows.forEach(d => { d._af = afLink(d.link_afiliado); });
       ITEMS = rows.filter(d => d.categoria !== 'achadinhos' || d._af).map(d => Object.assign(d, {_q: norm([d.titulo, d.descricao, d.codigo, d.tamanho, d.veste, d.cor, d.sinopse, d.loja, (CATS.find(c => c.k === d.categoria) || {}).n, (SUBS.find(s => s.k === d.subcategoria) || {}).n].join(' '))}));
