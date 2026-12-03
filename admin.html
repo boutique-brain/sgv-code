@@ -619,10 +619,11 @@ function abrirEditor(cod){
     +'<div id="eMsg" class="msg"></div>';
   $("ov").classList.remove("hid");$("modal").classList.remove("hid");
   atualizarPrev("e");
+  (function(){var em=$("e_modelo");if(em&&p.foto2_modelo)em.value="modelo_f";})();
   $("eCancel").addEventListener("click",fecharModal);
   $("eDel").addEventListener("click",()=>excluirPeca(p.codigo));
   $("eSalvar").addEventListener("click",()=>salvarEdicao(p));
-  var ecat=$("e_cat");if(ecat)ecat.addEventListener("change",function(){EDIT_CAT=ecat.value;$("eForm").innerHTML=formHTML("e",EDIT_CAT,p);atualizarPrev("e");syncFotoThumbs("e");});
+  var ecat=$("e_cat");if(ecat)ecat.addEventListener("change",function(){EDIT_CAT=ecat.value;$("eForm").innerHTML=formHTML("e",EDIT_CAT,p);atualizarPrev("e");syncFotoThumbs("e");var em=$("e_modelo");if(em&&p.foto2_modelo)em.value="modelo_f";});
 }
 async function salvarEdicao(p){
   var cat=($("e_cat")?$("e_cat").value:p.categoria),row=coletar("e",cat);
@@ -660,6 +661,7 @@ function coletar(px,cat){
     cor:cs.indexOf("cor")>=0?combinaCor(v("cor"),v("cor2")):"",
     preco:num(v("preco")),preco_ref:num(v("ref"))};
   row.link_afiliado=v("link")||null;row.loja=v("loja");row.entrega=v("entrega");
+  row.foto2_modelo=(v("modelo")==="modelo_f"||v("modelo")==="modelo_m");
   var pz=num(v("peso")),lg=num(v("larg")),al=num(v("alt")),cp=num(v("comp"));
   row.peso=pz||null;row.largura=lg||null;row.altura=al||null;row.comprimento=cp||null;
   return row;

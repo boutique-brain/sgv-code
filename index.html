@@ -302,18 +302,18 @@ main{position:relative}
 .qinfo{font-size:.92rem;color:var(--ink-2);min-height:1.4em;margin-top:8px}
 .qinfo b{color:var(--ink)}
 /* pastas */
-.pastas{display:flex;gap:9px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;scroll-snap-type:x proximity}
+.pastas{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 2px;scroll-snap-type:x proximity}
 .pastas::-webkit-scrollbar{display:none}
-.pasta{position:relative;flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;padding:7px 15px 7px 11px;border-radius:999px;background:var(--paper);border:1.5px solid rgba(74,53,38,.14);color:var(--ink);font-weight:600;font-size:.9rem;white-space:nowrap;transition:transform .35s var(--ease-out),background .35s var(--ease-out),border-color .35s var(--ease-out),color .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.pasta{position:relative;flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:76px;padding:4px 3px 2px;background:none;border:0;border-radius:14px;color:var(--ink);font-weight:600;font-size:.72rem;white-space:normal;text-align:center;line-height:1.12;transition:transform .35s var(--ease-out),color .35s var(--ease-out)}
 .pasta::before{display:none;content:"";position:absolute;left:-1.5px;top:-9px;width:46%;height:10px;border-radius:7px 9px 0 0;background:inherit;border:1.5px solid rgba(74,53,38,.14);border-bottom:0;transition:inherit}
-.pasta:hover{transform:translateY(-2px);border-color:rgba(78,107,45,.5);box-shadow:0 10px 20px -16px rgba(74,53,38,.7)}
-.pasta .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(201,162,74,.2);color:var(--caramel);transition:background .35s,color .35s}
-.pasta .ic svg{width:14px;height:14px}
-.pasta .n{font-family:var(--mono);font-size:.74rem;font-weight:400;padding:2px 7px;border-radius:999px;background:rgba(74,53,38,.08);color:var(--ink-2)}
-.pasta[aria-pressed="true"]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pasta:hover{transform:translateY(-2px)}.pasta:hover .ic{border-color:rgba(78,107,45,.5);box-shadow:0 10px 20px -14px rgba(74,53,38,.7)}
+.pasta .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px solid rgba(74,53,38,.16);color:var(--caramel);box-shadow:0 6px 14px -10px rgba(74,53,38,.6);transition:background .35s,color .35s,border-color .35s,box-shadow .35s}
+.pasta .ic svg{width:25px;height:25px}
+.pasta .n{position:absolute;top:-1px;left:50%;transform:translateX(12px);min-width:17px;padding:1px 5px;font-family:var(--mono);font-size:.6rem;font-weight:700;text-align:center;line-height:1.5;border-radius:999px;background:var(--caramel);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pasta[aria-pressed="true"]{color:var(--ink)}
 .pasta[aria-pressed="true"]::before{border-color:var(--ink)}
-.pasta[aria-pressed="true"] .ic{background:rgba(240,207,126,.22);color:#f0cf7e}
-.pasta[aria-pressed="true"] .n{background:rgba(251,246,234,.16);color:var(--cream-2)}
+.pasta[aria-pressed="true"] .ic{background:var(--ink);border-color:var(--ink);color:#f0cf7e;box-shadow:0 8px 16px -8px rgba(74,53,38,.8)}
+.pasta[aria-pressed="true"] .n{background:var(--caramel);color:#fff}
 .subs{display:flex;gap:18px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-top:2px;max-height:0;opacity:0;transition:max-height .5s var(--ease-out),opacity .4s var(--ease-out),margin .4s}.subs::-webkit-scrollbar{display:none}
 .subs.on{max-height:44px;opacity:1;margin-top:10px}
 .subc{flex:none;padding:5px 2px;border:0;background:none;border-radius:0;font-weight:500;font-size:.92rem;color:var(--ink-2);white-space:nowrap;transition:color .25s}
@@ -792,7 +792,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .stitch .mask{stroke-dashoffset:0}
   .tag{transform:rotate(3deg)}
 }
-.logo-img{height:clamp(44px,4.6vw,64px);width:auto;display:block}.logo-ft{height:54px}@media (max-width:560px){.pastas{gap:3px;margin-top:6px;padding:2px 0 3px}.pasta{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:66px;padding:4px 3px 2px;background:none;border:0;border-radius:13px;font-size:.655rem;font-weight:600;color:var(--ink);white-space:normal;text-align:center;line-height:1.1;box-shadow:none}.pasta::before{display:none}.pasta:hover{transform:none;box-shadow:none;border-color:transparent}.pasta .ic{width:50px;height:50px;border-radius:50%;background:var(--paper);border:1.5px solid rgba(74,53,38,.16);box-shadow:0 6px 13px -9px rgba(74,53,38,.65)}.pasta .ic svg{width:22px;height:22px}.pasta .n{position:absolute;top:-1px;left:50%;transform:translateX(8px);min-width:16px;padding:1px 4px;font-size:.55rem;font-weight:700;text-align:center;line-height:1.5;border-radius:999px;background:var(--caramel);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22)}.pasta[aria-pressed="true"]{background:none;color:var(--ink)}.pasta[aria-pressed="true"]::before{display:none}.pasta[aria-pressed="true"] .ic{background:var(--ink);border-color:var(--ink);color:#f0cf7e;box-shadow:0 6px 14px -8px rgba(74,53,38,.85)}.pasta[aria-pressed="true"] .n{background:var(--caramel);color:#fff}.shopbar{margin-top:12px;padding-top:9px;padding-bottom:8px}.search input{height:44px;font-size:.95rem;border-radius:13px;padding:0 44px 0 46px}.search .mag{left:16px}.subs.on{margin-top:8px}.qinfo{margin-top:5px;margin-bottom:0;font-size:.84rem;min-height:0}}</style>
+.logo-img{height:clamp(44px,4.6vw,64px);width:auto;display:block}.logo-ft{height:54px}@media (max-width:560px){.pastas{gap:3px;margin-top:6px;padding:2px 0 3px}.pasta{width:66px;gap:6px;font-size:.655rem}.pasta .ic{width:50px;height:50px}.pasta .ic svg{width:22px;height:22px}.pasta .n{transform:translateX(8px);font-size:.55rem}.shopbar{margin-top:12px;padding-top:9px;padding-bottom:8px}.search input{height:44px;font-size:.95rem;border-radius:13px;padding:0 44px 0 46px}.search .mag{left:16px}.subs.on{margin-top:8px}.qinfo{margin-top:5px;margin-bottom:0;font-size:.84rem;min-height:0}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -1180,7 +1180,7 @@ function cardHTML(d, i) {
   if (d.veste) metaBits.push(`<span>Veste ${esc(d.veste)}</span>`);
   const second = alt ? `<img class="b" src="${esc(foto(alt, true))}" alt="" loading="lazy" decoding="async">` : (livro && d.sinopse ? `<div class="sinopse" aria-hidden="true"><b>Sinopse</b>${esc(d.sinopse)}</div>` : '');
   const af = d._af ? afParts(d, false) : null;
-  const peek = af ? '' : alt ? '<span class="peek" aria-hidden="true">Peça real</span>' : (livro && d.sinopse ? '<span class="peek" aria-hidden="true">Sinopse</span>' : '');
+  const peek = af ? '' : (alt && !d.foto2_modelo) ? '<span class="peek" aria-hidden="true">Peça real</span>' : (livro && d.sinopse ? '<span class="peek" aria-hidden="true">Sinopse</span>' : '');
   const badge = af ? '<span class="badge parc">Loja parceira</span>' : `<span class="badge${d.selo === 'novo' ? ' novo' : ''}">${d.selo === 'novo' ? 'Novo' : 'Reúso'}</span>`;
   const btn = af ? af.btn + af.note : sold ? `<button class="add" type="button" disabled>Vendido</button>` : res ? `<button class="add" type="button" disabled>Reservado</button>` :
     `<button class="add" type="button" data-add="${esc(d.codigo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button>`;
@@ -1758,7 +1758,7 @@ document.addEventListener('keydown', e => {
 /* ---------- carregar catálogo ---------- */
 function load() {
   if (!SB || !KEY) { grid.innerHTML = '<div class="empty"><h3>Catálogo indisponível.</h3></div>'; return; }
-  api('pecas?select=codigo,titulo,descricao,categoria,subcategoria,rotulo_tam,tamanho,veste,cor,preco,preco_ref,sinopse,status,selo,foto1,foto2,link_afiliado,loja,entrega,atualizado_em,disponivel,peso,largura,altura,comprimento&disponivel=is.true&order=criado_em.desc')
+  api('pecas?select=codigo,titulo,descricao,categoria,subcategoria,rotulo_tam,tamanho,veste,cor,preco,preco_ref,sinopse,status,selo,foto1,foto2,link_afiliado,loja,entrega,atualizado_em,disponivel,peso,largura,altura,comprimento,foto2_modelo&disponivel=is.true&order=criado_em.desc')
     .then(rows => {
       rows.forEach(d => { d._af = afLink(d.link_afiliado); });
       ITEMS = rows.filter(d => d.categoria !== 'achadinhos' || d._af).map(d => Object.assign(d, {_q: norm([d.titulo, d.descricao, d.codigo, d.tamanho, d.veste, d.cor, d.sinopse, d.loja, (CATS.find(c => c.k === d.categoria) || {}).n, (SUBS.find(s => s.k === d.subcategoria) || {}).n].join(' '))}));
